@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AAB Home</title>
+<link rel="icon" href="logo-small.png">
+<style>
+:root{color-scheme:light;--indigo:#25205c;--crimson:#b81d2e;--gold:#f2c200;--ink:#1b1a22;--muted:#625e70;--line:#dedbe6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+header{background:var(--indigo);color:#fff;border-bottom:6px solid var(--crimson)}
+.in{max-width:1180px;margin:0 auto;padding:0 20px}
+header .in{display:flex;align-items:center;gap:20px;padding-block:22px}
+header img{width:88px;height:88px;border-radius:50%;background:#fff;flex:none}
+h1{margin:0;font-size:clamp(24px,4.4vw,38px);line-height:1.1;letter-spacing:-.4px;text-wrap:balance}
+header p{margin:6px 0 0;color:#d9d6f0}
+main.in{padding-block:28px 12px}
+#aab-menu{columns:300px;column-gap:44px}
+section{break-inside:avoid;padding-bottom:30px}
+h2{margin:0;padding-bottom:8px;font-size:23px;line-height:1.2;color:var(--indigo);border-bottom:3px solid var(--indigo)}
+h3{margin:14px 0 0;font-size:14px;font-weight:600;color:var(--crimson)}
+ul{list-style:none;margin:0;padding:0}
+li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:17px;text-decoration:none}
+li a:hover{background:var(--indigo);color:#fff;padding-inline:12px}
+li a:hover small{color:#fff}
+li small{font-size:13px;color:var(--muted);white-space:nowrap}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer.in{padding-block:4px 30px;color:var(--muted);font-size:14px}
+#aab-menu-status{margin:0}
+#aab-menu-status.bad{padding:10px 14px;background:#fbe9ea;color:#8f1624;font-weight:600}
+@media(max-width:520px){header img{width:64px;height:64px}header .in{gap:14px;padding-block:16px}main.in{padding-top:22px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <img src="logo.png" alt="Alangudi Aachi Biriyani logo" width="88" height="88">
+  <div><h1>Alangudi Aachi Biriyani</h1><p>Native Flavours with Modern Excellence.</p></div>
+</div></header>
+<main class="in"><div id="aab-menu"></div></main>
+<footer class="in"><p id="aab-menu-status" role="status">Checking the menu sheet…</p></footer>
+<script src="menu_config.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
