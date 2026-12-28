@@ -4,42 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#25205c">
 <title>AAB Home</title>
 <link rel="icon" href="logo-small.png">
 <style>
-:root{color-scheme:light;--indigo:#25205c;--crimson:#b81d2e;--gold:#f2c200;--ink:#1b1a22;--muted:#625e70;--line:#dedbe6}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
-header{background:var(--indigo);color:#fff;border-bottom:6px solid var(--crimson)}
-.in{max-width:1180px;margin:0 auto;padding:0 20px}
-header .in{display:flex;align-items:center;gap:20px;padding-block:22px}
-header img{width:88px;height:88px;border-radius:50%;background:#fff;flex:none}
-h1{margin:0;font-size:clamp(24px,4.4vw,38px);line-height:1.1;letter-spacing:-.4px;text-wrap:balance}
-header p{margin:6px 0 0;color:#d9d6f0}
-main.in{padding-block:28px 12px}
-#aab-menu{columns:300px;column-gap:44px}
-section{break-inside:avoid;padding-bottom:30px}
-h2{margin:0;padding-bottom:8px;font-size:23px;line-height:1.2;color:var(--indigo);border-bottom:3px solid var(--indigo)}
-h3{margin:14px 0 0;font-size:14px;font-weight:600;color:var(--crimson)}
-ul{list-style:none;margin:0;padding:0}
-li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:17px;text-decoration:none}
-li a:hover{background:var(--indigo);color:#fff;padding-inline:12px}
-li a:hover small{color:#fff}
-li small{font-size:13px;color:var(--muted);white-space:nowrap}
-a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-footer.in{padding-block:4px 30px;color:var(--muted);font-size:14px}
-#aab-menu-status{margin:0}
-#aab-menu-status.bad{padding:10px 14px;background:#fbe9ea;color:#8f1624;font-weight:600}
-@media(max-width:520px){header img{width:64px;height:64px}header .in{gap:14px;padding-block:16px}main.in{padding-top:22px}}
+@font-face{font-family:"AAB Head";font-weight:800;font-display:swap;src:url("fonts/catamaran-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"AAB Tamil";font-weight:700;font-display:swap;src:url("fonts/catamaran-tamil-700-normal.woff2") format("woff2")}
+@font-face{font-family:"AAB Text";font-weight:400;font-display:swap;src:url("fonts/mukta-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"AAB Text";font-weight:600;font-display:swap;src:url("fonts/mukta-latin-600-normal.woff2") format("woff2")}
+:root{color-scheme:light;--indigo:#25205c;--crimson:#b81d2e;--gold:#f2c200;--ink:#1b1a22;--muted:#625e70}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+i,em{font-style:normal}
+body{min-height:100vh;display:flex;flex-direction:column;background:#f4f1f6;color:var(--ink);font:400 17px/1.4 "AAB Text","Segoe UI",system-ui,sans-serif}
+.in{width:100%;max-width:1200px;margin:0 auto;padding-inline:24px}
+svg{display:block;width:20px;height:20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+header{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(100deg,#25205c 30%,#6d2358 72%,#b81d2e)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:url(kolam.svg) right top/80px;opacity:.26;-webkit-mask:linear-gradient(90deg,transparent 38%,#000);mask:linear-gradient(90deg,transparent 38%,#000)}
+header .in{display:flex;align-items:center;gap:32px;padding-block:44px 104px}
+header img{width:148px;height:148px;flex:none;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffffff2e,0 14px 34px #0f0b3080}
+.ta{font:700 21px/1.4 "AAB Tamil","Nirmala UI",sans-serif;color:var(--gold)}
+h1{font:800 clamp(30px,5vw,54px)/1.04 "AAB Head","Segoe UI",sans-serif;letter-spacing:-.5px;text-wrap:balance}
+.tag{margin-top:8px;font-size:19px;color:#ece7f8}
+.day{margin-left:auto;align-self:flex-start;flex:none;padding:10px 18px;border-radius:12px;background:#1a1547d9;text-align:right}
+.day strong{display:block;font:800 21px/1.25 "AAB Head","Segoe UI",sans-serif}
+.day:empty{display:none}
+
+main.in{flex:1;margin-top:-60px;position:relative}
+#aab-menu{columns:330px;column-gap:24px}
+section{break-inside:avoid;margin-bottom:24px;padding:20px 14px 12px;border-radius:18px;background:#fff;box-shadow:0 1px 2px #25205c14,0 10px 28px #25205c17}
+h2{display:flex;align-items:center;gap:14px;padding:0 8px 12px;font:800 24px/1.2 "AAB Head","Segoe UI",sans-serif;color:var(--c)}
+h2 i{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--c);color:#fff}
+h2 i svg{width:24px;height:24px}
+h3{margin:8px 8px 2px;padding-top:12px;border-top:1px solid #e9e5ef;font-size:15px;font-weight:600;color:var(--muted)}
+ul{list-style:none}
+li a{display:flex;align-items:center;gap:14px;min-height:54px;padding:7px 8px;border-radius:12px;color:var(--ink);font-size:18px;text-decoration:none;transition:background .15s}
+li i{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:10px;background:#f1eef6;color:var(--c);transition:background .15s,color .15s}
+li span{flex:1}
+li b{color:#a39db3;transition:transform .15s,color .15s}
+li b svg{width:18px;height:18px}
+li em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+li a:hover{background:#f6f3fa}
+li a:hover i{background:var(--c);color:#fff}
+li a:hover b{color:var(--c);transform:translateX(3px)}
+
+footer.in{padding-block:6px 28px;color:var(--muted);font-size:15px}
+#aab-menu-status::before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:50%;background:#1d8a4e}
+#aab-menu-status.bad{padding:10px 14px;border-radius:10px;background:#fbe3e5;color:#8f1624;font-weight:600}
+#aab-menu-status.bad::before{background:var(--crimson)}
+@media(max-width:820px){.day{display:none}}
+@media(max-width:560px){
+  .in{padding-inline:16px}
+  header .in{gap:16px;padding-block:24px 84px}
+  header img{width:88px;height:88px;box-shadow:0 0 0 3px #ffffff2e}
+  .ta{font-size:16px}.tag{font-size:16px;margin-top:4px;line-height:1.3}
+  #aab-menu{column-gap:0}section{margin-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="in">
-  <img src="logo.png" alt="Alangudi Aachi Biriyani logo" width="88" height="88">
-  <div><h1>Alangudi Aachi Biriyani</h1><p>Native Flavours with Modern Excellence.</p></div>
+  <img src="logo.png" alt="Alangudi Aachi Biriyani logo" width="148" height="148">
+  <div>
+    <p class="ta" lang="ta">ஆலங்குடி ஆச்சி பிரியாணி</p>
+    <h1>Alangudi Aachi Biriyani</h1>
+    <p class="tag">Native Flavours with Modern Excellence.</p>
+  </div>
+  <p class="day" id="day"></p>
 </div></header>
 <main class="in"><div id="aab-menu"></div></main>
 <footer class="in"><p id="aab-menu-status" role="status">Checking the menu sheet…</p></footer>
+<script>
+{
+  const d = new Date(), h = d.getHours();
+  const hi = document.createElement('strong');
+  hi.textContent = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('day').append(hi, d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+}
+</script>
 <script src="menu_config.js"></script>
 <script src="menu.js"></script>
 </body>
