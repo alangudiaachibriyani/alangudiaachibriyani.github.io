@@ -21,6 +21,7 @@ window.AAB_MENU_CONFIG = {
     { menu: 'Tasks & Time', sub: '', name: 'Tickets', link: 'https://alangudiaachibriyani.github.io/Task/v2/tasks.html' },
     { menu: 'Tasks & Time', sub: '', name: 'Timesheet', link: 'https://alangudiaachibriyani.github.io/Management/timesheet.html' },
     { menu: 'Tasks & Time', sub: '', name: 'Timesheet Dashboard', link: 'https://alangudiaachibriyani.github.io/Management/timesheet_dashboard.html' },
-    { menu: 'Marketing', sub: '', name: 'Instagram Video Performance', link: 'https://alangudiaachibriyani.github.io/Task/AAB_Video_Performance_Tracker.html' }
+    { menu: 'Marketing', sub: '', name: 'Instagram Video Performance', link: 'https://alangudiaachibriyani.github.io/Task/AAB_Video_Performance_Tracker.html' },
+    { menu: 'Management', sub: '', name: 'Profit & Loss', link: 'https://alangudiaachibriyani.github.io/Management/profit_loss.html' }
   ]
 };
