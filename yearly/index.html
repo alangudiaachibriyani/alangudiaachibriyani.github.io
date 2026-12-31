@@ -24,6 +24,7 @@ header p{margin-top:10px;color:#ece7f8;max-width:52ch}
 main{padding-block:22px 48px}
 h2{font-size:23px;color:var(--indigo)}
 .step{margin-bottom:34px}
+.hint b{color:var(--ink)}
 .hint{color:var(--muted);margin:4px 0 14px}
 .names,.types{display:flex;flex-wrap:wrap;gap:9px}
 label.pill{position:relative;cursor:pointer}
@@ -40,7 +41,6 @@ textarea::placeholder{color:#767084}
 textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px #25205c26}
 .link{background:none;border:0;color:var(--crimson);font-weight:600;padding:8px}
 .add{width:100%;min-height:50px;border:2px dashed #a99fc0;border-radius:14px;background:none;color:var(--indigo);font-weight:600}
-.who{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
 .send{width:100%;min-height:58px;border:0;border-radius:15px;background:var(--crimson);color:#fff;font:800 20px/1.3 var(--head)}
 .send:hover{background:#9c1525}.send:disabled{opacity:.6;cursor:default}
 .msg{padding:13px 16px;border-radius:12px;background:#fbe3e5;color:#8f1624;font-weight:600;margin-bottom:16px}
@@ -65,7 +65,7 @@ textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px #252
         <p class="hint">Small or big, எத்தனை வேணும்னாலும் add பண்ணலாம். இது உங்க name-ஓட show ஆகும்.</p>
         <div id="items"></div><button type="button" class="add" id="add">+ Add one more</button></section>
       <section class="step"><h2>Message to Teammates</h2>
-        <p class="hint">Appreciation, suggestion, advice எதுவும் ஓகே. யாருக்கு சொல்லணுமோ அவங்களுக்கு மட்டும் type பண்ணுங்க. Anonymous select பண்ணா உங்க name sheet-ல கூட save ஆகாது.</p>
+        <p class="hint"><b>இது fully anonymous.</b> யார் அனுப்பினாங்கன்னு யாருக்கும் show ஆகாது, உங்க name save-உம் ஆகாது. Appreciation, suggestion, advice எதுவும் ஓகே. யாருக்கு சொல்லணுமோ அவங்களுக்கு மட்டும் type பண்ணுங்க.</p>
         <div id="notes"></div></section>
       <p class="msg" id="err" role="alert" hidden></p>
       <button class="send" id="send">Submit</button>
@@ -120,11 +120,9 @@ function drawItems() {
 function drawNotes() {
   const to = people.filter(p => p !== d.me).map(p => [p, p]).concat([[Y.TEAM, 'Whole Team']]);
   $('notes').replaceChildren(...to.map(([key, label], n) => {
-    const v = d.notes[key] || (d.notes[key] = { text: '', anon: false });
+    const v = d.notes[key] || (d.notes[key] = { text: '' });
     const c = Y.el('div', 'card'); c.append(Y.el('h3', '', label));
-    const who = pills(Y.el('div', 'types who'), 'anon' + n, [['no', 'With my name'], ['yes', 'Anonymous']], v.anon ? 'yes' : 'no', x => v.anon = x === 'yes');
-    who.hidden = !v.text.trim();
-    c.append(area(v.text, 'Message to ' + label, 'Message type பண்ணுங்க (optional)', t => { v.text = t; who.hidden = !t.trim(); }), who);
+    c.append(area(v.text, 'Message to ' + label, 'Message type பண்ணுங்க (optional)', t => v.text = t));
     return c;
   }));
 }
@@ -142,7 +140,7 @@ $('form').onsubmit = async e => {
   e.preventDefault();
   if (busy) return;
   const highlights = d.items.filter(i => i.text.trim()).map(i => ({ type: i.type, text: i.text.trim() }));
-  const notes = Object.entries(d.notes).filter(([to, n]) => to !== d.me && n.text.trim()).map(([to, n]) => ({ to, text: n.text.trim(), anon: n.anon }));
+  const notes = Object.entries(d.notes).filter(([to, n]) => to !== d.me && n.text.trim()).map(([to, n]) => ({ to, text: n.text.trim(), anon: true }));
   if (!highlights.length && !notes.length) return show('err', 'At least ஒரு entry type பண்ணிட்டு submit பண்ணுங்க.');
   show('err', ''); busy = true; $('send').disabled = true; $('send').textContent = 'Submitting…';
   try {
