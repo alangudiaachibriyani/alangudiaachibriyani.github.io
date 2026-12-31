@@ -63,44 +63,44 @@ body{min-height:100vh;color:#fff;background:#17133f linear-gradient(125deg,#1713
 <body>
 <div id="gate">
   <img src="../logo.png" alt="Alangudi Aachi Biriyani">
-  <h1>தம் உடைக்கலாமா?</h1>
-  <p>Settings tab-ல இருக்கிற Reveal PIN போடுங்க.</p>
-  <form id="pinForm"><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="Reveal PIN"><button class="btn" id="go">திற</button></form>
+  <h1>Ready to Reveal?</h1>
+  <p>Settings tab-ல இருக்கிற Reveal PIN enter பண்ணுங்க.</p>
+  <form id="pinForm"><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="Reveal PIN"><button class="btn" id="go">Open</button></form>
   <p class="msg" id="gateErr" role="alert" hidden></p>
 </div>
 <div class="in" id="board" hidden>
-  <div class="head"><img src="../logo.png" alt=""><h1>நம்ம டீமோட கதை</h1><span class="demo" id="demo" hidden>மாதிரி data, உண்மை இல்ல</span></div>
+  <div class="head"><img src="../logo.png" alt=""><h1>Our Team Story 2026</h1><span class="demo" id="demo" hidden>Sample data only</span></div>
   <div class="tally" id="tally"></div>
   <p class="msg" id="boardErr" role="alert" hidden></p>
   <div class="pots" id="pots"></div>
-  <div class="tools"><button class="ghost" id="reload">புது entries எடு</button><button class="ghost" id="allBtn">திறந்தது எல்லாம் ஒரே பக்கத்துல</button></div>
+  <div class="tools"><button class="ghost" id="reload">Refresh</button><button class="ghost" id="allBtn">View all opened</button></div>
   <section id="all" hidden></section>
 </div>
 <div id="stage" role="dialog" aria-modal="true" aria-labelledby="who" hidden>
-  <div class="bar"><h2 id="who"></h2><button class="ghost" id="close">மூடு</button></div>
+  <div class="bar"><h2 id="who"></h2><button class="ghost" id="close">Close</button></div>
   <div id="say" aria-live="polite"></div>
-  <div class="nav"><button class="ghost" id="prev">முந்தினது</button><span id="count"></span><button class="btn" id="next">அடுத்தது</button></div>
+  <div class="nav"><button class="ghost" id="prev">Previous</button><span id="count"></span><button class="btn" id="next">Next</button></div>
 </div>
-<script src="yearly_config.js?v=2"></script>
-<script src="yearly.js?v=2"></script>
+<script src="yearly_config.js?v=3"></script>
+<script src="yearly.js?v=3"></script>
 <script>
 const $ = id => document.getElementById(id), DEMO = new URLSearchParams(location.search).has('demo');
 const POT = '<svg viewBox="0 0 120 108" aria-hidden="true"><g class="steam" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M44 34c-7-8 6-12 0-22"/><path d="M60 32c-7-9 6-14 0-25"/><path d="M76 34c-7-8 6-12 0-22"/></g><path d="M22 52h76v18c0 20-14 32-38 32S22 90 22 70z" fill="#d42c40"/><rect x="12" y="44" width="96" height="10" rx="5" fill="#f2c200"/><g class="lid"><path d="M28 44c4-17 16-23 32-23s28 6 32 23z" fill="#a94a80"/><circle cx="60" cy="17" r="5.5" fill="#f2c200"/></g></svg>';
 let pin = '', data, opened = new Set(), cur, at;
 
-const label = k => k === Y.TEAM ? 'மொத்த டீம்' : k;
+const label = k => k === Y.TEAM ? 'Whole Team' : k;
 const notesOf = k => data.notes.filter(n => n.to === k);
 const wins = k => data.highlights.filter(h => h.name === k);
-const from = n => n.from ? '– ' + n.from : '– பேர் சொல்லாத ஒரு டீம்மேட்';
+const from = n => n.from ? '– ' + n.from : '– Anonymous teammate';
 function err(id, t) { $(id).textContent = t; $(id).hidden = !t; }
 
 function sample() {
-  const p = ['மாதிரி நபர் 1', 'மாதிரி நபர் 2', 'மாதிரி நபர் 3', 'மாதிரி நபர் 4', 'மாதிரி நபர் 5', 'மாதிரி நபர் 6', 'மாதிரி நபர் 7'];
+  const p = ['Sample Person 1', 'Sample Person 2', 'Sample Person 3', 'Sample Person 4', 'Sample Person 5', 'Sample Person 6', 'Sample Person 7'];
   return { ok: true, people: p,
     highlights: p.flatMap((name, i) => [
-      { name, type: 'hardwork', text: 'இது ஒரு மாதிரி entry. உண்மையான entries இந்த இடத்துல பெரிய எழுத்துல வரும்.' },
-      { name, type: 'sacrifice', text: 'இது இன்னொரு மாதிரி entry.' }].slice(0, 1 + i % 2)),
-    notes: p.map((to, i) => ({ to, from: i % 2 ? p[(i + 1) % 7] : '', text: 'இது ' + to + '-க்கு ஒரு மாதிரி செய்தி.' })).concat({ to: Y.TEAM, from: '', text: 'மொத்த டீமுக்கும் ஒரு மாதிரி செய்தி.' }) };
+      { name, type: 'hardwork', text: 'இது ஒரு sample entry. Real entries இந்த இடத்துல பெருசா show ஆகும்.' },
+      { name, type: 'sacrifice', text: 'இது இன்னொரு sample entry.' }].slice(0, 1 + i % 2)),
+    notes: p.map((to, i) => ({ to, from: i % 2 ? p[(i + 1) % 7] : '', text: 'இது ' + to + '-க்கு ஒரு sample message.' })).concat({ to: Y.TEAM, from: '', text: 'Whole team-க்கும் ஒரு sample message.' }) };
 }
 async function load() {
   const r = DEMO ? sample() : await Y.get({ action: 'board', pin });
@@ -115,13 +115,13 @@ function keys() {
   return [...s, Y.TEAM];
 }
 function draw() {
-  $('tally').replaceChildren(...[[data.highlights.length, 'செஞ்ச விஷயங்கள்'], [data.notes.length, 'டீம்மேட்ஸ் செய்திகள்']].map(([n, t]) => {
+  $('tally').replaceChildren(...[[data.highlights.length, 'Contributions'], [data.notes.length, 'Messages']].map(([n, t]) => {
     const s = Y.el('span'); s.append(Y.el('b', '', n), t); return s;
   }));
   $('pots').replaceChildren(...keys().map(k => {
     const b = Y.el('button', 'pot' + (opened.has(k) ? ' open' : '')), w = wins(k).length, n = notesOf(k).length;
     b.innerHTML = POT;
-    b.append(Y.el('strong', '', label(k)), Y.el('small', '', w + n ? (k === Y.TEAM ? '' : w + ' விஷயம், ') + n + ' செய்தி' : 'இன்னும் எதுவும் இல்ல'));
+    b.append(Y.el('strong', '', label(k)), Y.el('small', '', w + n ? (k === Y.TEAM ? '' : 'Contributions ' + w + ' · ') + 'Messages ' + n : 'No entries yet'));
     b.disabled = !(w + n);
     b.onclick = () => { b.classList.add('open'); opened.add(k); setTimeout(() => stage(k), matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 750); };
     return b;
@@ -129,7 +129,7 @@ function draw() {
 }
 function stage(k) {
   cur = wins(k).map(h => ({ kind: Y.TYPES[h.type] || Y.TYPES.other, text: h.text }))
-    .concat(notesOf(k).map(n => ({ kind: k === Y.TEAM ? 'டீமுக்கு ஒரு செய்தி' : label(k) + '-க்கு ஒரு செய்தி', text: n.text, from: from(n) })));
+    .concat(notesOf(k).map(n => ({ kind: k === Y.TEAM ? 'Message to the team' : 'Message to ' + label(k), text: n.text, from: from(n) })));
   at = 0; $('who').textContent = label(k); $('stage').hidden = false; document.body.style.overflow = 'hidden';
   slide(); $('next').focus();
 }
@@ -141,7 +141,7 @@ function slide() {
   void box.offsetWidth; box.classList.add('in2');
   $('count').textContent = (at + 1) + ' / ' + cur.length;
   $('prev').disabled = !at; $('prev').style.opacity = at ? 1 : .4;
-  $('next').textContent = at === cur.length - 1 ? 'பானைகளுக்கு திரும்பு' : 'அடுத்தது';
+  $('next').textContent = at === cur.length - 1 ? 'Done' : 'Next';
 }
 function shut() { $('stage').hidden = true; document.body.style.overflow = ''; if (!$('all').hidden) drawAll(); }
 $('next').onclick = () => at < cur.length - 1 ? (at++, slide()) : shut();
@@ -159,8 +159,8 @@ addEventListener('keydown', e => {
 });
 function drawAll() {
   const box = $('all'), ks = keys().filter(k => opened.has(k));
-  box.replaceChildren(Y.el('h2', '', 'இதுவரைக்கும் திறந்தது'));
-  if (!ks.length) box.append(Y.el('p', '', 'இன்னும் எந்த பானையும் திறக்கல.'));
+  box.replaceChildren(Y.el('h2', '', 'Opened so far'));
+  if (!ks.length) box.append(Y.el('p', '', 'இன்னும் எதுவும் open பண்ணல.'));
   ks.forEach(k => {
     const r = Y.el('div', 'row'), a = Y.el('ul'), b = Y.el('ul');
     wins(k).forEach(h => { const li = Y.el('li'); li.append(Y.el('em', '', Y.TYPES[h.type] || Y.TYPES.other), h.text); a.append(li); });
@@ -171,7 +171,7 @@ function drawAll() {
 $('allBtn').onclick = () => { $('all').hidden = !$('all').hidden; if (!$('all').hidden) { drawAll(); $('all').scrollIntoView({ behavior: 'smooth' }); } };
 $('reload').onclick = async () => {
   err('boardErr', ''); $('reload').disabled = true;
-  try { const r = await load(); if (!r.ok) throw 0; } catch (e) { err('boardErr', 'புதுசா எடுக்க முடியல. பழைய data தான் காட்டுது. Internet பார்த்துட்டு மறுபடியும் முயற்சி பண்ணுங்க.'); }
+  try { const r = await load(); if (!r.ok) throw 0; } catch (e) { err('boardErr', 'Refresh ஆகல, பழைய data தான் show ஆகுது. Internet check பண்ணிட்டு மறுபடியும் try பண்ணுங்க.'); }
   $('reload').disabled = false;
 };
 $('pinForm').onsubmit = async e => {
@@ -181,12 +181,12 @@ $('pinForm').onsubmit = async e => {
   try {
     const r = await load();
     if (r.ok) { $('gate').hidden = true; $('board').hidden = false; }
-    else err('gateErr', r.error === 'pin' ? 'PIN தப்பு. Settings tab-ல பார்த்துட்டு மறுபடியும் போடுங்க.' : r.error === 'locked' ? 'நிறைய தடவை தப்பா போட்டாச்சு. 10 நிமிஷம் கழிச்சு முயற்சி பண்ணுங்க.' : 'Sheet-ல பிரச்சனை: ' + r.error);
-  } catch (x) { err('gateErr', 'Sheet-ஐ எடுக்க முடியல. Internet பார்த்துட்டு மறுபடியும் முயற்சி பண்ணுங்க.'); }
+    else err('gateErr', r.error === 'pin' ? 'Wrong PIN. Settings tab-ல check பண்ணிட்டு மறுபடியும் try பண்ணுங்க.' : r.error === 'locked' ? 'Too many wrong tries. 10 minutes கழிச்சு try பண்ணுங்க.' : 'Sheet error: ' + r.error);
+  } catch (x) { err('gateErr', 'Data load ஆகல. Internet check பண்ணிட்டு மறுபடியும் try பண்ணுங்க.'); }
   $('go').disabled = false;
 };
 if (DEMO) { load(); $('gate').hidden = true; $('board').hidden = false; $('demo').hidden = false; }
-else if (!Y.connected) { $('pinForm').hidden = true; err('gateErr', 'இந்த page இன்னும் sheet-ஓட connect ஆகல.'); }
+else if (!Y.connected) { $('pinForm').hidden = true; err('gateErr', 'இந்த page இன்னும் connect ஆகல.'); }
 </script>
 </body>
 </html>

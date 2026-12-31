@@ -34,7 +34,7 @@
       if (text != null) n.textContent = text;
       return n;
     },
-    TYPES: { achievement: 'சாதனை', sacrifice: 'தியாகம்', hardwork: 'கடின உழைப்பு', other: 'வேற ஒண்ணு' },
+    TYPES: { achievement: 'Achievement', sacrifice: 'Sacrifice', hardwork: 'Hard work', other: 'Other' },
     TEAM: '*TEAM*'
   };
 })();
