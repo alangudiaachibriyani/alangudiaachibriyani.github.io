@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#25205c">
+<meta property="og:title" content="AAB Yearly Meeting: உங்க கதையை சொல்லுங்க">
+<meta property="og:description" content="இந்த வருஷம் நீங்க பண்ணது என்ன? 5 நிமிஷம் போதும்.">
+<meta property="og:image" content="https://alangudiaachibriyani.github.io/logo.png">
+<title>AAB Yearly Meeting</title>
+<link rel="icon" href="../logo-small.png">
+<link rel="stylesheet" href="yearly.css">
+<style>
+:root{color-scheme:light}
+body{background:#f4f1f6;color:var(--ink)}
+.in{max-width:680px;margin:0 auto;padding-inline:18px}
+header{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(115deg,#25205c 30%,#6d2358 72%,#b81d2e)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../kolam.svg) right top/70px;opacity:.2;-webkit-mask:linear-gradient(90deg,transparent 40%,#000);mask:linear-gradient(90deg,transparent 40%,#000)}
+header .in{padding-block:26px 30px}
+header img{width:64px;height:64px;border-radius:50%;background:#fff;margin-bottom:14px;display:block}
+h1{font-size:clamp(27px,7.4vw,40px)}
+header p{margin-top:10px;color:#ece7f8;max-width:52ch}
+main{padding-block:22px 48px}
+h2{font-size:23px;color:var(--indigo)}
+.step{margin-bottom:34px}
+.hint{color:var(--muted);margin:4px 0 14px}
+.names,.types{display:flex;flex-wrap:wrap;gap:9px}
+label.pill{position:relative;cursor:pointer}
+label.pill input{position:absolute;inset:0;opacity:0;cursor:pointer}
+label.pill span{display:block;padding:9px 16px;border:1.5px solid #cfc8dc;border-radius:12px;background:#fff;font-weight:600}
+label.pill input:checked+span{background:var(--indigo);border-color:var(--indigo);color:#fff}
+label.pill input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.types label.pill span{padding:5px 12px;font-size:15px;border-radius:9px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px #25205c14,0 8px 22px #25205c12}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.top h3{font-size:19px;color:var(--indigo)}
+textarea{width:100%;min-height:92px;margin-top:10px;padding:11px 13px;border:1.5px solid #cfc8dc;border-radius:11px;background:#fdfcfe;resize:vertical;display:block}
+textarea::placeholder{color:#767084}
+textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px #25205c26}
+.link{background:none;border:0;color:var(--crimson);font-weight:600;padding:8px}
+.add{width:100%;min-height:50px;border:2px dashed #a99fc0;border-radius:14px;background:none;color:var(--indigo);font-weight:600}
+.who{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.send{width:100%;min-height:58px;border:0;border-radius:15px;background:var(--crimson);color:#fff;font:800 20px/1.3 var(--head)}
+.send:hover{background:#9c1525}.send:disabled{opacity:.6;cursor:default}
+.msg{padding:13px 16px;border-radius:12px;background:#fbe3e5;color:#8f1624;font-weight:600;margin-bottom:16px}
+.done{text-align:center;padding-block:44px}
+.done svg{width:120px;margin:0 auto 14px;display:block}
+.done p{margin:10px auto 26px;max-width:40ch}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <img src="../logo-small.png" alt="Alangudi Aachi Biriyani">
+  <h1>இந்த வருஷம் உங்க கதையை சொல்லுங்க</h1>
+  <p>ஆலங்குடி ஆச்சி பிரியாணிக்காக நீங்க பண்ணது, நாங்க கவனிக்காம விட்டது எல்லாத்தையும் இங்க எழுதுங்க. Yearly meeting-ல எல்லார் முன்னாடியும் திறந்து பார்ப்போம்.</p>
+</div></header>
+<main class="in">
+  <p class="msg" id="top" role="alert" hidden></p>
+  <p id="load">பேர்களை எடுக்கிறோம்…</p>
+  <form id="form" hidden novalidate>
+    <section class="step"><h2>நீங்க யாரு?</h2><p class="hint">உங்க பேரை தொடுங்க.</p><div class="names" id="names" role="radiogroup" aria-label="உங்க பேர்"></div></section>
+    <div id="rest" hidden>
+      <section class="step"><h2>நீங்க பண்ணது என்ன?</h2>
+        <p class="hint">சின்னதோ பெருசோ, எத்தனை வேணும்னாலும் சேர்க்கலாம். இது உங்க பேரோட காட்டப்படும்.</p>
+        <div id="items"></div><button type="button" class="add" id="add">+ இன்னொண்ணு சேர்க்க</button></section>
+      <section class="step"><h2>டீம்மேட்ஸ்க்கு என்ன சொல்லணும்?</h2>
+        <p class="hint">பாராட்டு, suggestion, advice எதுவும் ஓகே. சொல்ல விரும்பறவங்களுக்கு மட்டும் எழுதுங்க. “பேர் வேண்டாம்” போட்டா உங்க பேர் sheet-ல கூட save ஆகாது.</p>
+        <div id="notes"></div></section>
+      <p class="msg" id="err" role="alert" hidden></p>
+      <button class="send" id="send">அனுப்பு</button>
+    </div>
+  </form>
+  <div class="done" id="done" tabindex="-1" hidden>
+    <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M22 44h76v20c0 20-14 30-38 30S22 84 22 64z" fill="#b81d2e"/><rect x="14" y="36" width="92" height="10" rx="5" fill="#25205c"/><path d="M28 36c4-16 16-22 32-22s28 6 32 22z" fill="#6d2358"/><circle cx="60" cy="10" r="5" fill="#f2c200"/></svg>
+    <h2>தம் போட்டாச்சு!</h2>
+    <p>நீங்க எழுதினது பத்திரமா இருக்கு. மீட்டிங்ல திறப்போம். அதுவரைக்கும் சர்ப்ரைஸ்!</p>
+    <button class="add" id="more">இன்னும் சேர்க்கணும்</button>
+  </div>
+</main>
+<script src="yearly_config.js"></script>
+<script src="yearly.js"></script>
+<script>
+const $ = id => document.getElementById(id), KEY = 'aab_yearly_draft';
+let people = [], busy = false;
+let d = blank();
+function blank(me = '') { return { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 10), me, items: [{ type: 'achievement', text: '' }], notes: {} }; }
+function keep() { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+function show(id, text) { $(id).textContent = text; $(id).hidden = !text; }
+
+function pills(box, name, options, value, pick) {
+  options.forEach(([v, label]) => {
+    const l = Y.el('label', 'pill'), i = Y.el('input');
+    i.type = 'radio'; i.name = name; i.value = v; i.checked = v === value;
+    i.onchange = () => { pick(v); keep(); };
+    l.append(i, Y.el('span', '', label)); box.append(l);
+  });
+  return box;
+}
+function area(value, label, hint, set) {
+  const t = Y.el('textarea'); t.value = value; t.maxLength = 1000; t.placeholder = hint; t.setAttribute('aria-label', label);
+  t.oninput = () => { set(t.value); keep(); };
+  return t;
+}
+function drawItems() {
+  $('items').replaceChildren(...d.items.map((it, n) => {
+    const c = Y.el('div', 'card'), top = Y.el('div', 'top');
+    top.append(Y.el('h3', '', String(n + 1)));
+    if (d.items.length > 1) {
+      const x = Y.el('button', 'link', 'எடுத்துடு'); x.type = 'button';
+      x.setAttribute('aria-label', (n + 1) + ' எடுத்துடு');
+      x.onclick = () => { d.items.splice(n, 1); keep(); drawItems(); };
+      top.append(x);
+    }
+    c.append(top, pills(Y.el('div', 'types'), 'type' + n, Object.entries(Y.TYPES), it.type, v => it.type = v),
+      area(it.text, 'நீங்க பண்ணது ' + (n + 1), 'என்ன நடந்துச்சு? நீங்க என்ன பண்ணீங்க?', v => it.text = v));
+    return c;
+  }));
+}
+function drawNotes() {
+  const to = people.filter(p => p !== d.me).map(p => [p, p]).concat([[Y.TEAM, 'மொத்த டீமுக்கும்']]);
+  $('notes').replaceChildren(...to.map(([key, label], n) => {
+    const v = d.notes[key] || (d.notes[key] = { text: '', anon: false });
+    const c = Y.el('div', 'card'); c.append(Y.el('h3', '', label));
+    const who = pills(Y.el('div', 'types who'), 'anon' + n, [['no', 'என் பேரோட'], ['yes', 'பேர் வேண்டாம்']], v.anon ? 'yes' : 'no', x => v.anon = x === 'yes');
+    who.hidden = !v.text.trim();
+    c.append(area(v.text, label + ' செய்தி', 'இங்க எழுதுங்க', t => { v.text = t; who.hidden = !t.trim(); }), who);
+    return c;
+  }));
+}
+function drawAll() {
+  $('names').replaceChildren();
+  pills($('names'), 'me', people.map(p => [p, p]), d.me, v => { d.me = v; drawNotes(); $('rest').hidden = false; });
+  $('rest').hidden = !d.me;
+  drawItems(); drawNotes();
+}
+$('add').onclick = () => {
+  d.items.push({ type: 'achievement', text: '' }); keep(); drawItems();
+  $('items').lastChild.querySelector('textarea').focus();
+};
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  if (busy) return;
+  const highlights = d.items.filter(i => i.text.trim()).map(i => ({ type: i.type, text: i.text.trim() }));
+  const notes = Object.entries(d.notes).filter(([to, n]) => to !== d.me && n.text.trim()).map(([to, n]) => ({ to, text: n.text.trim(), anon: n.anon }));
+  if (!highlights.length && !notes.length) return show('err', 'ஒண்ணாவது எழுதிட்டு அனுப்புங்க.');
+  show('err', ''); busy = true; $('send').disabled = true; $('send').textContent = 'அனுப்புறோம்…';
+  try {
+    const r = await Y.send({ id: d.id, name: d.me, highlights, notes });
+    if (!r.ok) throw new Error(r.error);
+    d = blank(); try { localStorage.removeItem(KEY); } catch (x) {}
+    $('form').hidden = true; $('done').hidden = false; $('done').focus(); scrollTo(0, 0);
+  } catch (x) {
+    show('err', 'அனுப்ப முடியல. நீங்க எழுதினது இந்த போன்ல அப்படியே இருக்கு. Internet பார்த்துட்டு மறுபடியும் “அனுப்பு” தொடுங்க.');
+  }
+  busy = false; $('send').disabled = false; $('send').textContent = 'அனுப்பு';
+};
+$('more').onclick = () => { $('done').hidden = true; $('form').hidden = false; drawAll(); scrollTo(0, 0); };
+(async () => {
+  if (!Y.connected) { $('load').hidden = true; return show('top', 'இந்த portal இன்னும் sheet-ஓட connect ஆகல. கொஞ்ச நேரம் கழிச்சு பாருங்க.'); }
+  try {
+    const r = await Y.get({ action: 'people' });
+    if (!r.ok || !r.people.length) throw 0;
+    people = r.people;
+    try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.id && s.items.length) d = s; } catch (e) {}
+    if (!people.includes(d.me)) d.me = '';
+    drawAll(); $('form').hidden = false;
+  } catch (e) { show('top', 'Sheet-ஐ எடுக்க முடியல. Internet பார்த்துட்டு page-ஐ refresh பண்ணுங்க.'); }
+  $('load').hidden = true;
+})();
+</script>
+</body>
+</html>

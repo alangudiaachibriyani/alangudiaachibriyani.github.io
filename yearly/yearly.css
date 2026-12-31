@@ -1,0 +1,14 @@
+@font-face{font-family:"AAB Head";font-weight:800;font-display:swap;src:url("../fonts/catamaran-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"AAB Tamil";font-weight:700;font-display:swap;src:url("../fonts/catamaran-tamil-700-normal.woff2") format("woff2")}
+@font-face{font-family:"AAB Text";font-weight:400;font-display:swap;src:url("../fonts/mukta-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"AAB Text";font-weight:600;font-display:swap;src:url("../fonts/mukta-latin-600-normal.woff2") format("woff2")}
+:root{--indigo:#25205c;--crimson:#b81d2e;--gold:#f2c200;--ink:#1b1a22;--muted:#625e70;
+--head:"AAB Head","AAB Tamil","Nirmala UI","Noto Sans Tamil",sans-serif;--text:"AAB Text","Noto Sans Tamil","Nirmala UI","Tamil Sangam MN",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font:400 17px/1.55 var(--text)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.3;text-wrap:balance;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

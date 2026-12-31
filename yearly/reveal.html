@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17133f">
+<title>AAB Yearly Meeting Reveal</title>
+<link rel="icon" href="../logo-small.png">
+<link rel="stylesheet" href="yearly.css">
+<style>
+:root{color-scheme:dark}
+body{min-height:100vh;color:#fff;background:#17133f linear-gradient(125deg,#17133f 35%,#4a1a4b 80%,#7c1a35) fixed}
+.in{max-width:1320px;margin:0 auto;padding:26px clamp(16px,3vw,40px)}
+.btn{min-height:50px;padding:10px 24px;border:0;border-radius:13px;background:var(--gold);color:#1b1a22;font:800 18px/1.3 var(--head)}
+.btn:hover{background:#ffd633}
+.ghost{min-height:44px;padding:8px 16px;border:1.5px solid #ffffff66;border-radius:12px;background:none;font-weight:600}
+.ghost:hover{background:#ffffff1f}
+.msg{padding:12px 16px;border-radius:12px;background:#fbe3e5;color:#8f1624;font-weight:600;margin-block:14px}
+#gate{max-width:440px;margin:11vh auto 0;padding:0 20px;text-align:center}
+#gate img{width:120px;border-radius:50%;background:#fff;margin-bottom:18px}
+#gate p{color:#dcd5ee;margin:8px 0 20px}
+#gate form{display:flex;gap:10px}
+#gate input{flex:1;padding:10px 16px;border:1.5px solid #ffffff66;border-radius:13px;background:#ffffff14;font-size:22px;letter-spacing:4px}
+.head{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.head img{width:76px;border-radius:50%;background:#fff}
+.head h1{font-size:clamp(26px,3.6vw,46px);flex:1 1 300px}
+.demo{background:var(--gold);color:#1b1a22;font-weight:600;padding:4px 14px;border-radius:8px}
+.tally{display:flex;flex-wrap:wrap;gap:8px 34px;margin:16px 0 26px;font-size:20px;color:#dcd5ee}
+.tally b{font:800 30px/1 var(--head);color:var(--gold);margin-right:8px}
+.pots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px}
+.pot{padding:20px 14px 18px;border:1.5px solid #ffffff2b;border-radius:20px;background:#ffffff12;text-align:center;transition:background .2s,transform .2s}
+.pot:hover{background:#ffffff24;transform:translateY(-3px)}
+.pot svg{width:min(150px,60%);display:block;margin:0 auto 8px;overflow:visible}
+.pot strong{display:block;font:800 24px/1.35 var(--head);overflow-wrap:anywhere}
+.pot small{font-size:16px;color:#dcd5ee}
+.lid{transform-origin:92px 36px;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.open .lid{transform:translate(8px,-6px) rotate(24deg)}
+.steam{opacity:0;transition:opacity .8s .3s}.open .steam{opacity:.85}
+.open.pot{border-color:var(--gold)}
+#stage{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;overflow:auto;background:#17133f linear-gradient(125deg,#17133f 30%,#5a1c4c 78%,#96203a)}
+#stage .bar{display:flex;align-items:center;gap:16px;padding:20px clamp(16px,4vw,56px)}
+#stage .bar h2{flex:1;font-size:clamp(24px,3.4vw,42px);color:var(--gold)}
+#say{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;width:100%;max-width:1150px;margin:0 auto;padding:10px clamp(18px,4vw,56px)}
+#say .kind{font-size:clamp(17px,1.7vw,24px);font-weight:600;color:#ffd9de}
+#say blockquote{font:600 clamp(25px,3.9vw,52px)/1.45 var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+#say.long blockquote{font-size:clamp(20px,2.3vw,31px)}
+#say .from{font-size:clamp(18px,1.9vw,26px);color:#ece7f8}
+#say.in2{animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+#stage .nav{display:flex;align-items:center;justify-content:center;gap:18px;padding:18px 18px 30px}
+#stage .nav span{min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
+#all{margin-top:40px}
+#all h2{font-size:30px;margin-bottom:8px}
+.row{border-top:1.5px solid #ffffff2b;padding:22px 0;display:grid;grid-template-columns:200px 1fr 1fr;gap:28px}
+.row h3{font-size:23px;color:var(--gold)}
+.row li{list-style:none;margin-bottom:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.row em{display:block;font-style:normal;font-size:15px;color:#d3c9e8}
+@media(max-width:820px){.row{grid-template-columns:1fr;gap:12px}}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+</style>
+</head>
+<body>
+<div id="gate">
+  <img src="../logo.png" alt="Alangudi Aachi Biriyani">
+  <h1>தம் உடைக்கலாமா?</h1>
+  <p>Settings tab-ல இருக்கிற Reveal PIN போடுங்க.</p>
+  <form id="pinForm"><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="Reveal PIN"><button class="btn" id="go">திற</button></form>
+  <p class="msg" id="gateErr" role="alert" hidden></p>
+</div>
+<div class="in" id="board" hidden>
+  <div class="head"><img src="../logo.png" alt=""><h1>நம்ம டீமோட கதை</h1><span class="demo" id="demo" hidden>மாதிரி data, உண்மை இல்ல</span></div>
+  <div class="tally" id="tally"></div>
+  <p class="msg" id="boardErr" role="alert" hidden></p>
+  <div class="pots" id="pots"></div>
+  <div class="tools"><button class="ghost" id="reload">புது entries எடு</button><button class="ghost" id="allBtn">திறந்தது எல்லாம் ஒரே பக்கத்துல</button></div>
+  <section id="all" hidden></section>
+</div>
+<div id="stage" role="dialog" aria-modal="true" aria-labelledby="who" hidden>
+  <div class="bar"><h2 id="who"></h2><button class="ghost" id="close">மூடு</button></div>
+  <div id="say" aria-live="polite"></div>
+  <div class="nav"><button class="ghost" id="prev">முந்தினது</button><span id="count"></span><button class="btn" id="next">அடுத்தது</button></div>
+</div>
+<script src="yearly_config.js"></script>
+<script src="yearly.js"></script>
+<script>
+const $ = id => document.getElementById(id), DEMO = new URLSearchParams(location.search).has('demo');
+const POT = '<svg viewBox="0 0 120 108" aria-hidden="true"><g class="steam" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M44 34c-7-8 6-12 0-22"/><path d="M60 32c-7-9 6-14 0-25"/><path d="M76 34c-7-8 6-12 0-22"/></g><path d="M22 52h76v18c0 20-14 32-38 32S22 90 22 70z" fill="#d42c40"/><rect x="12" y="44" width="96" height="10" rx="5" fill="#f2c200"/><g class="lid"><path d="M28 44c4-17 16-23 32-23s28 6 32 23z" fill="#a94a80"/><circle cx="60" cy="17" r="5.5" fill="#f2c200"/></g></svg>';
+let pin = '', data, opened = new Set(), cur, at;
+
+const label = k => k === Y.TEAM ? 'மொத்த டீம்' : k;
+const notesOf = k => data.notes.filter(n => n.to === k);
+const wins = k => data.highlights.filter(h => h.name === k);
+const from = n => n.from ? '– ' + n.from : '– பேர் சொல்லாத ஒரு டீம்மேட்';
+function err(id, t) { $(id).textContent = t; $(id).hidden = !t; }
+
+function sample() {
+  const p = ['மாதிரி நபர் 1', 'மாதிரி நபர் 2', 'மாதிரி நபர் 3', 'மாதிரி நபர் 4', 'மாதிரி நபர் 5', 'மாதிரி நபர் 6', 'மாதிரி நபர் 7'];
+  return { ok: true, people: p,
+    highlights: p.flatMap((name, i) => [
+      { name, type: 'hardwork', text: 'இது ஒரு மாதிரி entry. உண்மையான entries இந்த இடத்துல பெரிய எழுத்துல வரும்.' },
+      { name, type: 'sacrifice', text: 'இது இன்னொரு மாதிரி entry.' }].slice(0, 1 + i % 2)),
+    notes: p.map((to, i) => ({ to, from: i % 2 ? p[(i + 1) % 7] : '', text: 'இது ' + to + '-க்கு ஒரு மாதிரி செய்தி.' })).concat({ to: Y.TEAM, from: '', text: 'மொத்த டீமுக்கும் ஒரு மாதிரி செய்தி.' }) };
+}
+async function load() {
+  const r = DEMO ? sample() : await Y.get({ action: 'board', pin });
+  if (r.ok) { data = r; draw(); }
+  return r;
+}
+// Names that were removed from the People tab still get a pot if something was written for them.
+function keys() {
+  const s = new Set(data.people);
+  data.highlights.forEach(h => s.add(h.name)); data.notes.forEach(n => s.add(n.to));
+  s.delete(Y.TEAM);
+  return [...s, Y.TEAM];
+}
+function draw() {
+  $('tally').replaceChildren(...[[data.highlights.length, 'செஞ்ச விஷயங்கள்'], [data.notes.length, 'டீம்மேட்ஸ் செய்திகள்']].map(([n, t]) => {
+    const s = Y.el('span'); s.append(Y.el('b', '', n), t); return s;
+  }));
+  $('pots').replaceChildren(...keys().map(k => {
+    const b = Y.el('button', 'pot' + (opened.has(k) ? ' open' : '')), w = wins(k).length, n = notesOf(k).length;
+    b.innerHTML = POT;
+    b.append(Y.el('strong', '', label(k)), Y.el('small', '', w + n ? (k === Y.TEAM ? '' : w + ' விஷயம், ') + n + ' செய்தி' : 'இன்னும் எதுவும் இல்ல'));
+    b.disabled = !(w + n);
+    b.onclick = () => { b.classList.add('open'); opened.add(k); setTimeout(() => stage(k), matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 750); };
+    return b;
+  }));
+}
+function stage(k) {
+  cur = wins(k).map(h => ({ kind: Y.TYPES[h.type] || Y.TYPES.other, text: h.text }))
+    .concat(notesOf(k).map(n => ({ kind: k === Y.TEAM ? 'டீமுக்கு ஒரு செய்தி' : label(k) + '-க்கு ஒரு செய்தி', text: n.text, from: from(n) })));
+  at = 0; $('who').textContent = label(k); $('stage').hidden = false; document.body.style.overflow = 'hidden';
+  slide(); $('next').focus();
+}
+function slide() {
+  const s = cur[at], box = $('say');
+  box.className = s.text.length > 170 ? 'long' : '';
+  box.replaceChildren(Y.el('p', 'kind', s.kind), Y.el('blockquote', '', s.text));
+  if (s.from) box.append(Y.el('p', 'from', s.from));
+  void box.offsetWidth; box.classList.add('in2');
+  $('count').textContent = (at + 1) + ' / ' + cur.length;
+  $('prev').disabled = !at; $('prev').style.opacity = at ? 1 : .4;
+  $('next').textContent = at === cur.length - 1 ? 'பானைகளுக்கு திரும்பு' : 'அடுத்தது';
+}
+function shut() { $('stage').hidden = true; document.body.style.overflow = ''; if (!$('all').hidden) drawAll(); }
+$('next').onclick = () => at < cur.length - 1 ? (at++, slide()) : shut();
+$('prev').onclick = () => { if (at) { at--; slide(); } };
+$('close').onclick = shut;
+addEventListener('keydown', e => {
+  if ($('stage').hidden) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); $('next').click(); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); $('prev').click(); }
+  if (e.key === 'Escape') shut();
+  if (e.key === 'Tab') {
+    const f = [$('close'), $('prev'), $('next')].filter(b => !b.disabled), i = f.indexOf(document.activeElement);
+    e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+  }
+});
+function drawAll() {
+  const box = $('all'), ks = keys().filter(k => opened.has(k));
+  box.replaceChildren(Y.el('h2', '', 'இதுவரைக்கும் திறந்தது'));
+  if (!ks.length) box.append(Y.el('p', '', 'இன்னும் எந்த பானையும் திறக்கல.'));
+  ks.forEach(k => {
+    const r = Y.el('div', 'row'), a = Y.el('ul'), b = Y.el('ul');
+    wins(k).forEach(h => { const li = Y.el('li'); li.append(Y.el('em', '', Y.TYPES[h.type] || Y.TYPES.other), h.text); a.append(li); });
+    notesOf(k).forEach(n => { const li = Y.el('li'); li.append(n.text, Y.el('em', '', from(n))); b.append(li); });
+    r.append(Y.el('h3', '', label(k)), a, b); box.append(r);
+  });
+}
+$('allBtn').onclick = () => { $('all').hidden = !$('all').hidden; if (!$('all').hidden) { drawAll(); $('all').scrollIntoView({ behavior: 'smooth' }); } };
+$('reload').onclick = async () => {
+  err('boardErr', ''); $('reload').disabled = true;
+  try { const r = await load(); if (!r.ok) throw 0; } catch (e) { err('boardErr', 'புதுசா எடுக்க முடியல. பழைய data தான் காட்டுது. Internet பார்த்துட்டு மறுபடியும் முயற்சி பண்ணுங்க.'); }
+  $('reload').disabled = false;
+};
+$('pinForm').onsubmit = async e => {
+  e.preventDefault(); pin = $('pin').value.trim(); err('gateErr', '');
+  if (!pin) return;
+  $('go').disabled = true;
+  try {
+    const r = await load();
+    if (r.ok) { $('gate').hidden = true; $('board').hidden = false; }
+    else err('gateErr', r.error === 'pin' ? 'PIN தப்பு. Settings tab-ல பார்த்துட்டு மறுபடியும் போடுங்க.' : r.error === 'locked' ? 'நிறைய தடவை தப்பா போட்டாச்சு. 10 நிமிஷம் கழிச்சு முயற்சி பண்ணுங்க.' : 'Sheet-ல பிரச்சனை: ' + r.error);
+  } catch (x) { err('gateErr', 'Sheet-ஐ எடுக்க முடியல. Internet பார்த்துட்டு மறுபடியும் முயற்சி பண்ணுங்க.'); }
+  $('go').disabled = false;
+};
+if (DEMO) { load(); $('gate').hidden = true; $('board').hidden = false; $('demo').hidden = false; }
+else if (!Y.connected) { $('pinForm').hidden = true; err('gateErr', 'இந்த page இன்னும் sheet-ஓட connect ஆகல.'); }
+</script>
+</body>
+</html>
