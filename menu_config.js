@@ -13,6 +13,8 @@ window.AAB_MENU_CONFIG = {
     { menu: 'Accounts', sub: '', name: 'Cash Flow', link: 'https://alangudiaachibriyani.github.io/CashFlow/' },
     { menu: 'Purchase', sub: '', name: 'Market Prices', link: 'https://alangudiaachibriyani.github.io/Management/prices.html' },
     { menu: 'Sales', sub: '', name: 'Estimates', link: 'https://alangudiaachibriyani.github.io/estimates/index.html' },
+    { menu: 'Sales', sub: '', name: 'Daily Sales Entry', link: 'https://forms.gle/F1XwA8oDdvS88gXA6', newTab: true },
+    { menu: 'Sales', sub: '', name: 'Other Income Entry', link: 'https://forms.gle/aVzQKTsR8W1DXAZS8', newTab: true },
     { menu: 'Sales', sub: 'Reports', name: 'Daily Sales Report', link: 'https://datastudio.google.com/reporting/05c65c85-ddc0-4c8a-98b4-4124ef702b00', newTab: true },
     { menu: 'Sales', sub: 'Reports', name: 'Overall Income', link: 'https://datastudio.google.com/reporting/8df44164-974f-436d-bb67-5802fed0b47f', newTab: true },
     { menu: 'Sales', sub: 'Reports', name: 'Sales vs Demand', link: 'https://alangudiaachibriyani.github.io/alangudi-production-dashboard/' },
