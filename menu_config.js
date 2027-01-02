@@ -11,6 +11,7 @@ window.AAB_MENU_CONFIG = {
     { menu: 'Accounts', sub: 'Expense', name: 'Expense Entry', link: 'https://alangudiaachibriyani.github.io/expense-tracker/index.html' },
     { menu: 'Accounts', sub: 'Expense', name: 'Expense Report', link: 'https://alangudiaachibriyani.github.io/expense-tracker/expense_report.html' },
     { menu: 'Accounts', sub: '', name: 'Cash Flow', link: 'https://alangudiaachibriyani.github.io/CashFlow/' },
+    { menu: 'Accounts', sub: '', name: 'Assets', link: 'https://alangudiaachibriyani.github.io/Management/assets.html' },
     { menu: 'Purchase', sub: '', name: 'Market Prices', link: 'https://alangudiaachibriyani.github.io/Management/prices.html' },
     { menu: 'Purchase', sub: '', name: 'Inventory', link: 'https://alangudiaachibriyani.github.io/Management/inventory.html' },
     { menu: 'Sales', sub: '', name: 'Estimates', link: 'https://alangudiaachibriyani.github.io/estimates/index.html' },
